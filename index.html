@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA Business Tools — Free Tools for Ontario Businesses</title>
+<meta name="description" content="Free tools for GTA small businesses — HST calculator, invoice generator, business hours checker, and more. By Sankalp Tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#060810;--bg2:#0c1020;--surface:#111828;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);--accent:#00e5c0;--accent2:#3d6cff;--text:#e8eaf0;--muted:#6b7280}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:0.4}
+  .grid-bg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite;pointer-events:none}
+  @keyframes gridMove{0%{transform:translateY(0)}100%{transform:translateY(60px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,8,16,0.8);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-mark{width:30px;height:30px;background:linear-gradient(135deg,#00e5c0,#3d6cff);border-radius:7px;display:grid;place-items:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:#000}
+  .logo-text{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:#fff;letter-spacing:-0.02em}
+  .logo-sub{font-size:0.72rem;color:var(--muted)}
+  .nav-cta{background:var(--accent);color:#000;padding:7px 18px;border-radius:8px;font-size:0.8rem;font-weight:600;text-decoration:none}
+
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 32px}
+
+  .hero{padding:110px 0 60px;text-align:center;animation:fadeUp 0.6s ease both}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,192,0.08);border:1px solid rgba(0,229,192,0.2);color:var(--accent);padding:5px 14px;border-radius:100px;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:20px}
+  .hero h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-0.04em;color:#fff;margin-bottom:14px;line-height:1.05}
+  .hero p{color:var(--muted);font-size:1rem;font-weight:300;max-width:560px;margin:0 auto;line-height:1.7}
+
+  /* TABS */
+  .tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px;margin:40px auto 0;max-width:600px}
+  .tab{flex:1;padding:10px 16px;border-radius:8px;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;transition:all 0.2s;text-align:center}
+  .tab.active{background:var(--accent);color:#000;font-weight:600}
+  .tab:hover:not(.active){color:var(--text)}
+
+  /* TOOL PANELS */
+  .tool-panel{display:none;padding:48px 0 80px;animation:fadeUp 0.4s ease both}
+  .tool-panel.active{display:block}
+
+  .tool-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:680px;margin:0 auto}
+  .tool-card h2{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:-0.02em}
+  .tool-card .tool-desc{color:var(--muted);font-size:0.875rem;margin-bottom:28px;font-weight:300}
+
+  label{display:block;font-size:0.8rem;color:#9ca3af;margin-bottom:6px;font-weight:400}
+  input,select,textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;margin-bottom:16px}
+  input:focus,select:focus,textarea:focus{border-color:rgba(0,229,192,0.4);box-shadow:0 0 0 2px rgba(0,229,192,0.08)}
+  select option{background:#111828}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .btn{background:var(--accent);color:#000;padding:12px 28px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:opacity 0.2s,transform 0.2s;width:100%;margin-top:4px}
+  .btn:hover{opacity:0.88;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.12);color:var(--text);margin-top:8px}
+  .btn-ghost:hover{background:rgba(255,255,255,0.04)}
+
+  .result-box{background:rgba(0,229,192,0.05);border:1px solid rgba(0,229,192,0.15);border-radius:12px;padding:20px 24px;margin-top:20px;display:none}
+  .result-box.show{display:block}
+  .result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.875rem}
+  .result-row:last-child{border-bottom:none;padding-top:12px;margin-top:4px}
+  .result-row.total{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:#fff}
+  .result-label{color:var(--muted)}
+  .result-value{color:var(--text);font-weight:500}
+  .result-value.accent{color:var(--accent);font-weight:700}
+
+  /* invoice preview */
+  .invoice-preview{background:#fff;color:#111;border-radius:12px;padding:32px;margin-top:20px;display:none;font-size:0.85rem;line-height:1.6}
+  .invoice-preview.show{display:block}
+  .inv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid #00e5c0}
+  .inv-from h3{font-size:1.1rem;font-weight:700;color:#111;margin-bottom:2px}
+  .inv-from p{font-size:0.8rem;color:#666}
+  .inv-badge{background:#060810;color:#00e5c0;padding:6px 16px;border-radius:8px;font-weight:700;font-size:0.9rem}
+  .inv-to{margin-bottom:20px}
+  .inv-to h4{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:#999;margin-bottom:4px}
+  .inv-to p{font-size:0.875rem;color:#333}
+  .inv-table{width:100%;border-collapse:collapse;margin:16px 0}
+  .inv-table th{text-align:left;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:#999;padding:8px 0;border-bottom:1px solid #eee}
+  .inv-table td{padding:10px 0;font-size:0.85rem;border-bottom:1px solid #f5f5f5;vertical-align:top}
+  .inv-table td:last-child,.inv-table th:last-child{text-align:right}
+  .inv-totals{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:12px}
+  .inv-total-row{display:flex;gap:48px;font-size:0.85rem}
+  .inv-total-row.final{font-weight:700;font-size:1rem;color:#111;border-top:2px solid #00e5c0;padding-top:8px}
+  .inv-note{margin-top:20px;padding:12px 16px;background:#f9fafb;border-radius:8px;font-size:0.8rem;color:#666}
+  .print-btn{background:#060810;color:#00e5c0;border:none;padding:10px 24px;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;margin-top:16px;width:100%}
+
+  /* hours checker */
+  .hours-grid{display:grid;gap:10px}
+  .hours-row{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center}
+  .hours-row label{margin-bottom:0;font-size:0.85rem;color:var(--text)}
+  .hours-row input{margin-bottom:0}
+  .hours-result{text-align:center;padding:24px;border-radius:12px;margin-top:20px;display:none}
+  .hours-result.show{display:block}
+  .hours-result.open{background:rgba(0,229,192,0.08);border:1px solid rgba(0,229,192,0.2)}
+  .hours-result.closed{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2)}
+  .hours-status{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:8px}
+  .hours-result.open .hours-status{color:var(--accent)}
+  .hours-result.closed .hours-status{color:#ef4444}
+
+  footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:32px;text-align:center;margin-top:0}
+  footer a{color:var(--accent);text-decoration:none;font-size:0.85rem}
+  footer p{font-size:0.75rem;color:var(--muted);margin-top:6px}
+
+  @media(max-width:600px){.field-row{grid-template-columns:1fr}.hours-row{grid-template-columns:100px 1fr 1fr}.tabs{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <a href="https://sankalp-tech.com" class="logo">
+    <div class="logo-mark">S</div>
+    <span class="logo-text">Sankalp Tech</span>
+    <span class="logo-sub">&nbsp;/ GTA Tools</span>
+  </a>
+  <a href="https://sankalp-tech.com/contact" class="nav-cta">Get a Website</a>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-badge">🇨🇦 Free for Ontario Businesses</div>
+    <h1>GTA Business Tools</h1>
+    <p>Free calculators and utilities for small businesses in the Greater Toronto Area — no signup required.</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('hst')">🧮 HST Calculator</button>
+      <button class="tab" onclick="switchTab('invoice')">📄 Invoice Generator</button>
+      <button class="tab" onclick="switchTab('hours')">🕐 Hours Checker</button>
+    </div>
+  </div>
+
+  <!-- HST CALCULATOR -->
+  <div class="tool-panel active" id="panel-hst">
+    <div class="tool-card">
+      <h2>HST Calculator</h2>
+      <p class="tool-desc">Calculate HST (13%) for Ontario. Enter price before or after tax.</p>
+      <div class="field-row">
+        <div>
+          <label>Calculation Type</label>
+          <select id="hst-type">
+            <option value="add">Add HST to price (pre-tax)</option>
+            <option value="remove">Remove HST from price (post-tax)</option>
+          </select>
+        </div>
+        <div>
+          <label>Amount ($)</label>
+          <input type="number" id="hst-amount" placeholder="0.00" min="0" step="0.01">
+        </div>
+      </div>
+      <button class="btn" onclick="calcHST()">Calculate</button>
+      <div class="result-box" id="hst-result">
+        <div class="result-row"><span class="result-label">Pre-tax amount</span><span class="result-value" id="hst-pre"></span></div>
+        <div class="result-row"><span class="result-label">HST (13%)</span><span class="result-value accent" id="hst-tax"></span></div>
+        <div class="result-row total"><span class="result-label">Total (with HST)</span><span class="result-value accent" id="hst-total"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVOICE GENERATOR -->
+  <div class="tool-panel" id="panel-invoice">
+    <div class="tool-card">
+      <h2>Invoice Generator</h2>
+      <p class="tool-desc">Generate a quick invoice. Print or save as PDF.</p>
+      <div class="field-row">
+        <div>
+          <label>Your Business Name</label>
+          <input type="text" id="inv-from-name" placeholder="Sankalp Tech">
+        </div>
+        <div>
+          <label>Invoice Number</label>
+          <input type="text" id="inv-num" placeholder="INV-001">
+        </div>
+      </div>
+      <div class="field-row">
+        <div>
+          <label>Your Email</label>
+          <input type="email" id="inv-from-email" placeholder="hello@yourcompany.com">
+        </div>
+        <div>
+          <label>Invoice Date</label>
+          <input type="date" id="inv-date">
+        </div>
+      </div>
+      <label>Client Name / Company</label>
+      <input type="text" id="inv-client" placeholder="Client Name">
+      <label>Service Description</label>
+      <input type="text" id="inv-desc" placeholder="Website Design & Development">
+      <div class="field-row">
+        <div>
+          <label>Amount ($)</label>
+          <input type="number" id="inv-amount" placeholder="1500.00" min="0" step="0.01">
+        </div>
+        <div>
+          <label>Add HST (13%)?</label>
+          <select id="inv-hst">
+            <option value="yes">Yes — add HST</option>
+            <option value="no">No — amount includes all taxes</option>
+          </select>
+        </div>
+      </div>
+      <label>Payment Terms / Notes (optional)</label>
+      <input type="text" id="inv-notes" placeholder="Due within 14 days. E-transfer to hello@yourcompany.com">
+      <button class="btn" onclick="generateInvoice()">Generate Invoice</button>
+      <div class="invoice-preview" id="inv-preview">
+        <!-- populated by JS -->
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOURS CHECKER -->
+  <div class="tool-panel" id="panel-hours">
+    <div class="tool-card">
+      <h2>Business Hours Checker</h2>
+      <p class="tool-desc">Set your hours and see if you're currently open. Great for embedding on your website.</p>
+      <div class="hours-grid">
+        <div class="hours-row"><label>Monday</label><input type="time" id="mon-open" value="09:00"><input type="time" id="mon-close" value="17:00"></div>
+        <div class="hours-row"><label>Tuesday</label><input type="time" id="tue-open" value="09:00"><input type="time" id="tue-close" value="17:00"></div>
+        <div class="hours-row"><label>Wednesday</label><input type="time" id="wed-open" value="09:00"><input type="time" id="wed-close" value="17:00"></div>
+        <div class="hours-row"><label>Thursday</label><input type="time" id="thu-open" value="09:00"><input type="time" id="thu-close" value="17:00"></div>
+        <div class="hours-row"><label>Friday</label><input type="time" id="fri-open" value="09:00"><input type="time" id="fri-close" value="17:00"></div>
+        <div class="hours-row"><label>Saturday</label><input type="time" id="sat-open" value="10:00"><input type="time" id="sat-close" value="15:00"></div>
+        <div class="hours-row"><label>Sunday</label><input type="time" id="sun-open" value=""><input type="time" id="sun-close" value=""></div>
+      </div>
+      <button class="btn" style="margin-top:20px" onclick="checkHours()">Check If Open Now</button>
+      <div class="hours-result" id="hours-result">
+        <div class="hours-status" id="hours-status"></div>
+        <div id="hours-detail" style="font-size:0.875rem;color:var(--muted)"></div>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:rgba(61,108,255,0.06);border:1px solid rgba(61,108,255,0.15);border-radius:10px">
+        <p style="font-size:0.8rem;color:#9ca3af;line-height:1.6">💡 <strong style="color:#e8eaf0">Want this on your website?</strong> We build real-time business hours displays for GTA businesses. <a href="https://sankalp-tech.com/contact" style="color:var(--accent)">Get in touch →</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="https://sankalp-tech.com">Built by Sankalp Tech</a> · <a href="https://sankalp-tech.com/contact">Get a free website quote</a>
+  <p>© 2026 1001628330 Ontario Inc. o/a Sankalp Tech · Brampton, ON · Free tools, no signup required</p>
+</footer>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'))
+  event.target.classList.add('active')
+  document.getElementById('panel-' + tab).classList.add('active')
+}
+
+function fmt(n) { return '$' + parseFloat(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }
+
+function calcHST() {
+  const type = document.getElementById('hst-type').value
+  const amt = parseFloat(document.getElementById('hst-amount').value)
+  if (isNaN(amt) || amt <= 0) { alert('Please enter a valid amount'); return }
+  let pre, tax, total
+  if (type === 'add') {
+    pre = amt; tax = pre * 0.13; total = pre + tax
+  } else {
+    total = amt; pre = total / 1.13; tax = total - pre
+  }
+  document.getElementById('hst-pre').textContent = fmt(pre)
+  document.getElementById('hst-tax').textContent = fmt(tax)
+  document.getElementById('hst-total').textContent = fmt(total)
+  document.getElementById('hst-result').classList.add('show')
+}
+
+function generateInvoice() {
+  const from = document.getElementById('inv-from-name').value || 'Your Business'
+  const email = document.getElementById('inv-from-email').value || ''
+  const num = document.getElementById('inv-num').value || 'INV-001'
+  const date = document.getElementById('inv-date').value || new Date().toISOString().split('T')[0]
+  const client = document.getElementById('inv-client').value || 'Client'
+  const desc = document.getElementById('inv-desc').value || 'Services'
+  const amt = parseFloat(document.getElementById('inv-amount').value) || 0
+  const useHST = document.getElementById('inv-hst').value === 'yes'
+  const notes = document.getElementById('inv-notes').value || 'Thank you for your business.'
+
+  const tax = useHST ? amt * 0.13 : 0
+  const total = amt + tax
+  const due = new Date(date); due.setDate(due.getDate() + 14)
+
+  document.getElementById('inv-preview').innerHTML = `
+    <div class="inv-header">
+      <div class="inv-from">
+        <h3>${from}</h3>
+        <p>${email}</p>
+      </div>
+      <div>
+        <div class="inv-badge">INVOICE</div>
+        <p style="font-size:0.8rem;color:#666;margin-top:6px;text-align:right">${num}<br>${date}</p>
+      </div>
+    </div>
+    <div class="inv-to">
+      <h4>Bill To</h4>
+      <p><strong>${client}</strong></p>
+    </div>
+    <table class="inv-table">
+      <thead><tr><th>Description</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>${desc}</td><td>${fmt(amt)}</td></tr>
+        ${useHST ? `<tr><td style="color:#999">HST (13%)</td><td style="color:#999">${fmt(tax)}</td></tr>` : ''}
+      </tbody>
+    </table>
+    <div class="inv-totals">
+      <div class="inv-total-row final"><span>Total Due</span><span>${fmt(total)}</span></div>
+    </div>
+    <div class="inv-note">
+      <strong>Due Date:</strong> ${due.toLocaleDateString('en-CA', {year:'numeric',month:'long',day:'numeric'})}<br>
+      ${notes}
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  `
+  document.getElementById('inv-preview').classList.add('show')
+}
+
+function checkHours() {
+  const days = ['sun','mon','tue','wed','thu','fri','sat']
+  const now = new Date()
+  const tz = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',hour12:false})
+  const parts = tz.formatToParts(now)
+  const h = parseInt(parts.find(p=>p.type==='hour').value)
+  const m = parseInt(parts.find(p=>p.type==='minute').value)
+  const currentMins = h * 60 + m
+  const day = days[now.getDay()]
+  const openVal = document.getElementById(day+'-open').value
+  const closeVal = document.getElementById(day+'-close').value
+  const result = document.getElementById('hours-result')
+  const status = document.getElementById('hours-status')
+  const detail = document.getElementById('hours-detail')
+  result.classList.add('show')
+  if (!openVal || !closeVal) {
+    result.className = 'hours-result show closed'
+    status.textContent = '🔴 Closed Today'
+    detail.textContent = `No hours set for ${now.toLocaleDateString('en-CA',{weekday:'long'})}.`
+    return
+  }
+  const [oh,om] = openVal.split(':').map(Number)
+  const [ch,cm] = closeVal.split(':').map(Number)
+  const openMins = oh*60+om, closeMins = ch*60+cm
+  if (currentMins >= openMins && currentMins < closeMins) {
+    result.className = 'hours-result show open'
+    status.textContent = '🟢 Open Now'
+    const minsLeft = closeMins - currentMins
+    detail.textContent = `Closes in ${Math.floor(minsLeft/60)}h ${minsLeft%60}m (at ${closeVal})`
+  } else {
+    result.className = 'hours-result show closed'
+    status.textContent = '🔴 Closed Now'
+    if (currentMins < openMins) {
+      const minsUntil = openMins - currentMins
+      detail.textContent = `Opens in ${Math.floor(minsUntil/60)}h ${minsUntil%60}m (at ${openVal})`
+    } else {
+      detail.textContent = `Closed for today. Opens tomorrow at ${openVal}.`
+    }
+  }
+}
+
+// Set today's date on invoice
+document.getElementById('inv-date').value = new Date().toISOString().split('T')[0]
+</script>
+</body>
+</html>
